@@ -1,3 +1,5 @@
+Page copied from the arm_ros2 repo created by Parm.
+
 # ROS1 Arm File Paths
 
 The old arm code can be found in the ros1 [rsx-rover](https://github.com/rsx-utoronto/rsx-rover) mega package.
@@ -29,8 +31,6 @@ File Path: [rover/arm/ros1/CAN/CAN_send.py](https://github.com/rsx-utoronto/rsx-
 
 ### Arm_Safety
 File Path: [rover/arm/ros1/safety/safety.py](https://github.com/rsx-utoronto/rsx-rover/blob/master/rover/arm/ros1/safety/safety.py)
-
-Page copied from the arm_ros2 repo created by Parm.
 
 ### Arm_Manual
 File Path: [rover/arm/ros1/manual/manual.py](https://github.com/rsx-utoronto/rsx-rover/blob/master/rover/arm/ros1/manual/manual.py)
