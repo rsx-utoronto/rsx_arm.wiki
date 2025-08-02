@@ -45,7 +45,20 @@ source /opt/ros2/jazzy/setup.bash
 source install/setup.bash
 ```
 
-**A lot of the remaining stuff about launch files and the joy nodes is still being worked on, but for now, the following works to run can_recv:**
+### Terminal 1 (Joy Node Setup)
+
+```bash
+ros2 run joy joy_node
+```
+
+### Terminal 2 (Optional)
+To check whether joy node is receiving inputs properly, run the following command:
+```bash
+rostopic echo /joy
+```
+Press any button on the controller to see if inputs are received properly.
+
+**Launch files are still being worked on, but for now, the following works to run can_recv:**
 
 ### Terminal 4/5
 Run CAN_recv node (before CAN_send)
