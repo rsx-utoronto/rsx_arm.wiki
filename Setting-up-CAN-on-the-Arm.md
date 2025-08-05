@@ -54,21 +54,45 @@ ros2 run joy joy_node
 ### Terminal 2 (Optional)
 To check whether joy node is receiving inputs properly, run the following command:
 ```bash
-rostopic echo /joy
+ros2 topic echo /joy
 ```
 Press any button on the controller to see if inputs are received properly.
 
-**Launch files are still being worked on, but for now, the following works to run can_recv:**
+**Launch files are still being worked on, but for now, the following works:**
 
-### Terminal 4/5
+### Terminals 3, 4 and 5 (or 4, 5 and 6)
+Start up the following files:
+1. The controller you would like to work with (either ```arm_controller``` or ```arm_keyboard_controller```)
+```bash
+ros2 run controller <your controller here>
+```
+2. The manual file
+```bash
+ros2 run manual manual
+```
+
+3. The safety file
+```bash
+ros2 run safety safety_node
+```
+
+### Terminal 6/7
 Run CAN_recv node (before CAN_send)
 
 ```bash
 ros2 run arm_can can_recv
 ```
 
+### Terminal 7/8
 Before proceeding further, make sure that all the angles that the arm thinks it are zero with:
 
 ``` bash
 ros2 topic echo /arm_curr_pos
 ```
+
+### Terminal 8/9
+Now, run the CAN_send node and be ready at the e-stop:
+```bash
+ros2 run arm_can can_send
+```
+```bash
