@@ -95,4 +95,3 @@ Now, run the CAN_send node and be ready at the e-stop:
 ```bash
 ros2 run arm_can can_send
 ```
-```bash
