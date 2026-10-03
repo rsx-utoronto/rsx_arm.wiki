@@ -47,13 +47,28 @@ ros2 launch moveit_path_planning planner_server_topic_publisher.py
   - **Important:** To publish camera data to the GUI:
 ```ros2 run auto_keyboard camera_node```
 
+## CAN debugging
+To read CAN messages on the bus, type the following on terminal:
+``` bash
+candump can0
+```
+If CAN is recieving CAN packets already, turn off and on the power supply again.
+
+**Terminal 3 (for debugging)**
+If the above command does not work, try sending a singular CAN packet on another terminal:
+```bash
+cansend can0 02050C80#FFFFFFFFFFFFFFFF
+```
+
+This is the message I usually prefer checking the candump with. If can connection is good, you should see the above message pop up in candump terminal
+
 ## Controls
 ### General
-![General arm controls](imgs/arm_general_ctrl.png)
+![General arm controls](https://github.com/rsx-utoronto/rsx_arm/blob/main/imgs/arm_general_ctrl.png)
 ### Manual
-![Manual controls](imgs/arm_manual_ctrl.png)
+![Manual controls](https://github.com/rsx-utoronto/rsx_arm/blob/main/imgs/arm_manual_ctrl.png)
 ### IK
-![IK controls](imgs/arm_ik_ctrl.png)
+![IK controls](https://github.com/rsx-utoronto/rsx_arm/blob/main/imgs/arm_ik_ctrl.png)
 
 ## Things to look out for
 - Joint state retention post program crash is not fully tested - be cautious when restarting the controller script after it has been shutdown and the arm was moved 
