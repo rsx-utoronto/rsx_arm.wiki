@@ -83,7 +83,7 @@ Now you can write a description of the change you made and what they do in your 
 
 ## Step 5: Review and Changes
 
-After the PR has been submitted, one of the leads will review your code and make any comments/request any necessary changes. In the future, we will also have a CI/CD pipeline to improve the integration of new code.
+After the PR has been submitted, one of the leads will review your code and make any comments/request any necessary changes. 
 
 Any changes will be added to the PR when you push new changes to your branch, as usual. After the changes have been approved, your branch will be merged into the main repo and your development branch will be deleted.
 
