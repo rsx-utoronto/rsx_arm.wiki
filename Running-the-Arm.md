@@ -27,22 +27,28 @@ ros2 launch arm_launch arm_basics.launch.py
 ```
 ### In sim
 ```bash
-ros2 launch arm_launch arm_basics.launch.py virtual:=true gui_on:=true
+ros2 launch arm_launch arm_basics.launch.py virtual:=true
 ```
 This can be run with any of the following arguments (appended to command as `argument:=value`):
 - ik_on (default true)
+  - Starts the launch file in the `moveit_path_planning` package
 - virtual (default false)
-  - Will also launch RViz and the node that redirects outputs to it, if set to true
-- gui_on (default false, untested on main)
+  - Emulates the CAN bus on `vcan0`
+- rviz_on (default false)
+  - Starts RViz and the node that redirects outputs to it
+- gui_on (default false)
+  - Starts the GUI
+- use_kb (default false)
+  - Starts a keyboard-based controller, which works kind of like sticky keys
   
-If the launch files are not working, edit the `arm_controller/main_controller.py` file to be subscribed to `/joy` instead of `/arm/joy`, and run the following commands, each in a separate terminal:
+If the launch files are not working, edit the `arm_controller/main_controller.py` file to be subscribed to `/joy` instead of `/arm/joy` (the launch file gives it a namespace), and run the following commands, each in a separate terminal:
 ```bash
 ros2 run arm_controller main_controller
 ros2 run joy joy_node
 ros2 launch moveit_path_planning planner_server_topic_publisher.py
 ```
 
-## Optional nodes
+## Optional nodes (we should add this to the launch file at some point)
 - To run the RealSense camera node: ```ros2 run realsense2_camera realsense2_camera_node```
   - **Important:** To publish camera data to the GUI:
 ```ros2 run auto_keyboard camera_node```
@@ -66,6 +72,7 @@ This is the message I usually prefer checking the candump with. If can connectio
 ### General
 ![General arm controls](https://github.com/rsx-utoronto/rsx_arm/blob/main/imgs/arm_general_ctrl.png)
 ### Manual
+**Note:** Bumpers now control pitch and triggers control roll on the wrist.
 ![Manual controls](https://github.com/rsx-utoronto/rsx_arm/blob/main/imgs/arm_manual_ctrl.png)
 ### IK
 ![IK controls](https://github.com/rsx-utoronto/rsx_arm/blob/main/imgs/arm_ik_ctrl.png)
